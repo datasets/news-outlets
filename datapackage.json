@@ -153,32 +153,96 @@
       "name": "countries",
       "title": "Almost a third of the news outlets on Wikidata are American",
       "description": "News outlets with a website listed on Wikidata, the 15 countries with most, December 2026. Counts reflect how thoroughly Wikidata covers each country as well as the size of its press.",
-      "resourceName": "outlets-per-country",
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
+        "width": "container",
         "height": 380,
-        "marginLeft": 110,
-        "x": {
-          "grid": true,
-          "label": "News outlets on Wikidata"
-        },
-        "y": {
-          "label": null
-        },
-        "marks": [
+        "transform": [
           {
-            "type": "barX",
-            "x": "outlets",
-            "y": "country",
-            "fill": "#111827",
-            "tip": true,
-            "sort": {
-              "y": "-x",
-              "limit": 15
+            "calculate": "toNumber(datum.outlets)",
+            "as": "n"
+          },
+          {
+            "calculate": "datum.country === \"People's Republic of China\" ? 'China' : datum.country",
+            "as": "c"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "rk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "n",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rk <= 15"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 10
+            },
+            "encoding": {
+              "text": {
+                "field": "n",
+                "type": "quantitative",
+                "format": ","
+              }
             }
           }
-        ]
-      }
+        ],
+        "encoding": {
+          "y": {
+            "field": "c",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "n",
+              "order": "descending"
+            }
+          },
+          "x": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "News outlets on Wikidata",
+            "scale": {
+              "domain": [
+                0,
+                3000
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "c",
+              "title": "Country"
+            },
+            {
+              "field": "n",
+              "title": "Outlets"
+            }
+          ]
+        }
+      },
+      "resources": [
+        "outlets-per-country"
+      ]
     }
   ]
 }
