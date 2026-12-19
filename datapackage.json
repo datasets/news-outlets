@@ -36,7 +36,7 @@
     "maxLagDays": 45,
     "gate": {
       "resources": {
-        "news-outlets": {
+        "outlets": {
           "key": [
             "wikidata"
           ],
@@ -53,7 +53,7 @@
   },
   "resources": [
     {
-      "name": "news-outlets",
+      "name": "outlets",
       "path": "data/news-outlets.csv",
       "title": "News outlets",
       "format": "csv",
