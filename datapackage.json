@@ -214,6 +214,7 @@
             "title": null,
             "sort": {
               "field": "n",
+              "op": "max",
               "order": "descending"
             }
           },
