@@ -1,4 +1,4 @@
-wikidata,name,type,country,country_code,website,language,founded,dissolved,wikipedia_articles
+wikidata,name,type,country,country_code,website,language,founded,dissolved,wikimedia_sitelinks
 Q3082692,Pajhwok Afghan News,newspaper,Afghanistan,AF,http://www.Pajhwok.com,English,2003,,12
 Q7670977,TOLOnews,online newspaper,Afghanistan,AF,https://tolonews.com/,,2010,,12
 Q4849399,Bakhtar News Agency,news agency,Afghanistan,AF,https://bakhtarnews.af/,,1939,,8
@@ -4302,7 +4302,6 @@ Q141407950,M Sports,news website,Portugal,PT,https://motorcyclesports.net/,Engli
 Q137837661,Meteored Portugal,news website | online newspaper,Portugal,PT,https://www.tempo.pt/,Portuguese,,,0
 Q141407030,Motociclismo,news website,Portugal,PT,https://motociclismo.pt/,Portuguese,1994,,0
 Q5352347,El Vocero,newspaper,Puerto Rico,PR,http://www.vocero.com | https://elvocero.com,Spanish,1974,,3
-Q141283079,akhbar kish,newspaper,Q5594417,,https://akhbarkish.com/,,,,0
 Q13477,Al Jazeera,news website,Qatar,QA,http://aljazeera.com.tr/ | https://chinese.aljazeera.net/ | https://www.aljazeera.com/ | https://www.aljazeera.net/,,1996,,89
 Q517525,Qatar News Agency,news agency,Qatar,QA,http://www.qna.org.qa/en-us/,Arabic,1975,,6
 Q4727585,aljazeera.com,online newspaper,Qatar,QA,http://aljazeera.net/ | https://www.aljazeera.com | https://www.aljazeera.net/,English,2011,,5

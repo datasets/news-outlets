@@ -37,9 +37,10 @@ def fetch():
                                              headers={"User-Agent": UA, "Accept": "text/csv"})
                 text = urllib.request.urlopen(req, timeout=600).read().decode("utf-8")
                 rows = list(csv.DictReader(io.StringIO(text)))
-                if len(rows) > 5000:
+                outlets = len({r["o"] for r in rows})
+                if outlets > 7000:
                     return rows
-                print(endpoint, "returned only", len(rows), "rows", file=sys.stderr)
+                print(endpoint, "returned only", outlets, "outlets", file=sys.stderr)
             except Exception as e:  # network errors, timeouts, bad responses
                 print(endpoint, "failed:", e, file=sys.stderr)
             time.sleep(20 * (attempt + 1))
@@ -49,12 +50,12 @@ def fetch():
 qid = lambda uri: uri.rsplit("/", 1)[1]
 items = defaultdict(lambda: defaultdict(set))
 for r in fetch():
-    if not r["c"].startswith("http://www.wikidata.org/entity/"):
-        continue  # country recorded as "unknown value"
+    if not r["c"].startswith("http://www.wikidata.org/entity/") or not r["cl"]:
+        continue  # country recorded as "unknown value", or pointing at an item with no English name (e.g. a disambiguation page)
     o = items[qid(r["o"])]
     o["type"].add(TYPES[qid(r["t"])])
     o["website"].add(r["web"])
-    o["country"].add(r["cl"] or qid(r["c"]))
+    o["country"].add(r["cl"])
     if r["ciso"]:
         o["iso"].add(r["ciso"])
     if r["ol_en"]:
@@ -76,8 +77,8 @@ for q, o in items.items():
     name = min(o["name_en"]) if o["name_en"] else (min(o["name_any"]) if o["name_any"] else q)
     out.append({"wikidata": q, "name": name, "type": j(o["type"]), "country": j(o["country"]), "country_code": j(o["iso"]),
                 "website": j(o["website"]), "language": j(o["language"]), "founded": min(o["inception"], key=int) if o["inception"] else "",
-                "dissolved": min(o["dissolved"]) if o["dissolved"] else "", "wikipedia_articles": max(o["links"]) if o["links"] else 0})
-out.sort(key=lambda x: (x["country"], -x["wikipedia_articles"], x["name"]))
+                "dissolved": min(o["dissolved"]) if o["dissolved"] else "", "wikimedia_sitelinks": max(o["links"]) if o["links"] else 0})
+out.sort(key=lambda x: (x["country"], -x["wikimedia_sitelinks"], x["name"]))
 with open(os.path.join(ROOT, "data", "news-outlets.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, list(out[0]), lineterminator="\n")
     w.writeheader()

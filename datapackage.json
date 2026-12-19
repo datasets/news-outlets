@@ -1,7 +1,7 @@
 {
   "name": "news-outlets",
   "title": "News Outlets by Country with Websites (Wikidata)",
-  "description": "Wikidata lists about 8,800 newspapers, news websites and news agencies with a website, and almost a third of them are in the United States (about 2,600), far ahead of France, India and Russia (about 350 each). Name, type, country, website, language and founding year for each outlet, and counts by country, from Wikidata.",
+  "description": "Wikidata lists about 8,800 newspapers, news websites and news agencies with a website, and almost a third of them are in the United States (about 2,600), far ahead of France, India and Russia (340 to 370 each). Name, type, country, website, language and founding year for each outlet, and counts by country, from Wikidata.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -107,9 +107,9 @@
             "description": "Year dissolved or closed (P576), where recorded."
           },
           {
-            "name": "wikipedia_articles",
+            "name": "wikimedia_sitelinks",
             "type": "integer",
-            "description": "Number of Wikipedia language editions with an article on the outlet (a rough measure of prominence)."
+            "description": "Number of Wikimedia sites linked to the item, mostly Wikipedia language editions (a rough measure of prominence)."
           }
         ],
         "primaryKey": [
