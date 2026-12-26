@@ -58,6 +58,8 @@ for r in fetch():
     o["country"].add(r["cl"])
     if r["ciso"]:
         o["iso"].add(r["ciso"])
+    elif r["cl"] == "Netherlands":  # Wikidata gives the code NL to the Kingdom of the Netherlands only
+        o["iso"].add("NL")
     if r["ol_en"]:
         o["name_en"].add(r["ol_en"])
     if r["ol_any"]:
