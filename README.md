@@ -2,7 +2,7 @@ Which news outlets exist in each country, and where are they online? This datase
 
 ## What stands out
 
-- **The United States dominates.** About 2,600 outlets, almost a third of the total, are American, far ahead of France, India and Russia (340 to 370 each).
+- **The United States dominates.** About 2,600 outlets, three in ten of the total, are American, far ahead of France, India and Russia (340 to 370 each).
 - **Coverage is thin for most of the world.** About 140 of the 230 or so countries, territories and historical states listed have fewer than 10 outlets, which says more about Wikidata's coverage than about their press.
 - **Some papers are centuries old.** The oldest recorded is Sweden's Post- och Inrikes Tidningar, founded in 1645 (it has been online only since January 2007 and still publishes; Wikidata, and so our file, wrongly has it closing in 2009). The London Gazette dates from 1665.
 - **The best-known outlets**, by the number of Wikipedia editions and other Wikimedia sites that cover them, are The New York Times, CNN and The Guardian.
